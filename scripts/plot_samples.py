@@ -2,8 +2,8 @@
 Plot MassSpecGym samples side by side: MS/MS spectrum on the left, annotated molecule on the right.
 
 Usage:
-    python scripts/plot_samples.py                          # 4 random spectra -> samples.png
-    python scripts/plot_samples.py --n_samples 6 --fold test --out test_samples.png
+    python scripts/plot_samples.py                          # 4 random spectra -> samples.pdf
+    python scripts/plot_samples.py --n_samples 6 --fold test --out test_samples.pdf
     python scripts/plot_samples.py --identifiers MassSpecGymID0000001 MassSpecGymID0000002
 """
 import argparse
@@ -51,7 +51,7 @@ def main():
     parser.add_argument("--identifiers", nargs="+", default=None, help="Plot these spectrum identifiers instead")
     parser.add_argument("--fold", type=str, default=None, help="Sample only from this fold (train/val/test)")
     parser.add_argument("--seed", type=int, default=0)
-    parser.add_argument("--out", type=str, default="samples.png")
+    parser.add_argument("--out", type=str, default="samples.pdf")
     args = parser.parse_args()
 
     pth = args.pth or hf_hub_download(
